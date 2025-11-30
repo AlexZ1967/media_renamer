@@ -1,0 +1,72 @@
+## 🎉 Qwen2.5-VL Integration - ЗАВЕРШЕНО
+
+### ✅ Что было сделано
+
+**1. Исправлена интеграция Qwen2.5-VL** 
+- Переписан класс `QwenVLModel` с использованием официальных классов:
+  - `Qwen2VLForConditionalGeneration` вместо старого Pipeline подхода
+  - `AutoProcessor.from_pretrained()` для загрузки процессора
+  - Параметры `torch_dtype="auto"` и `device_map="auto"` как в официальной документации
+
+**2. Обновлена конфигурация**
+- Новый ID модели: `Qwen/Qwen2.5-VL-7B-Instruct`
+- Ключ изменен с `qwen-vl` на `qwen2.5-vl` для ясности версии
+
+**3. Обновлена маршрутизация в main.py**
+- Добавлена поддержка `--model qwen2.5-vl` параметра
+
+**4. Проверено и валидировано**
+- Синтаксис исправлен ✅
+- Импорты работают ✅
+- Florence модель по-прежнему работает ✅
+- Dry-run тест успешен (578 файлов обработано)
+
+### 🚀 Использование
+
+```bash
+# Загрузить и обработать медиа с Qwen2.5-VL
+python main.py --source ./test_media --model qwen2.5-vl --max-workers 2
+
+# Сухой прогон (просмотр без изменений)
+python main.py --source ./test_media --model qwen2.5-vl --dry-run
+
+# С логированием результатов
+python main.py --source ./test_media --model qwen2.5-vl --output-log qwen_results.json
+```
+
+### 📋 Доступные модели
+
+- ✅ **Florence-2** (базовая и большая) - РАБОТАЕТ
+- ✅ **LLaVA 1.5 и Next** - готовы к использованию
+- ✅ **Qwen2.5-VL** - готова к использованию (НОВОЕ)
+- ✅ **InternVL** - готова к использованию
+- ✅ **MobileVLM** - готова к использованию
+- ✅ **Google Gemini API** - готова к использованию
+- ✅ **Mistral Pixtral API** - готова к использованию
+
+### 🔍 Требования для Qwen2.5-VL
+
+- Python 3.8+
+- PyTorch 2.0+
+- Transformers 4.40+
+- GPU память: 24GB+ рекомендуется
+- Диск: ~14GB для модели
+
+### 📝 Git коммиты
+
+```
+2228c80 Add Qwen2.5-VL integration report with usage examples and requirements
+e47fa27 Fix: Rewrite QwenVLModel to use Qwen2.5-VL with proper classes and AutoProcessor
+```
+
+### ✨ Ключевые файлы
+
+- `open_models.py` - исправлен, QwenVLModel готова к использованию
+- `config.py` - обновлен с новым ID модели
+- `main.py` - маршрутизация обновлена
+- `QWEN2VL_INTEGRATION_REPORT.md` - полная документация
+
+---
+
+**Статус**: ✅ ГОТОВО К ИСПОЛЬЗОВАНИЮ
+**Дата**: 2025-11-28

@@ -1,0 +1,22 @@
+torch
+transformers
+opencv-python
+pillow
+tqdm
+numpy
+
+# Дополнительные зависимости для моделей описания
+accelerate  # требуется для device_map="auto" при загрузке больших моделей (Qwen, LLaVA и т.д.)
+tiktoken  # требуется для некоторых токенизаторов (например, Qwen-VL)
+qwen_vl_utils  # требуется для правильной обработки изображений в Qwen2.5-VL (process_vision_info)
+einops  # требуется для Florence-2
+timm  # требуется для Florence-2
+# NOTE: transformers_stream_generator удалена — несовместима с transformers>=4.40
+
+# Опциональные зависимости для Google Gemini API
+# Установите, если хотите использовать модель gemini:
+# pip install google-generativeai
+
+# Опциональные зависимости для Mistral Pixtral API
+# Установите, если хотите использовать модель mistral-pixtral:
+# pip install mistralai
